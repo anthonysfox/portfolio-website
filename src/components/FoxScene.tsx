@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useRef, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import { clone as cloneSkinned } from "three/addons/utils/SkeletonUtils.js";
 
 const MODEL_URL = "/LowPolyFox.glb";
 
@@ -65,7 +66,9 @@ function useHeroPointer(containerRef: RefObject<HTMLDivElement | null>) {
       const centerX = originRect.left + originRect.width / 2;
       const centerY = originRect.top + originRect.height / 2;
 
-      const heroRect = (heroEl ?? document.documentElement).getBoundingClientRect();
+      const heroRect = (
+        heroEl ?? document.documentElement
+      ).getBoundingClientRect();
       const radiusX = heroRect.width / 2;
       const radiusY = heroRect.height / 2;
 
@@ -116,6 +119,66 @@ function nextIdleHoldSeconds() {
   return THREE.MathUtils.randFloat(1.1, 3.2);
 }
 
+/**
+ * Clones the loaded model and poses the copy: recentered, rear legs folded into
+ * a sit, and the neck chain's rest rotations recorded. useGLTF caches and shares
+ * one scene per URL, so posing the original would compound every time this ran
+ * again (Strict Mode, remounts). SkeletonUtils.clone keeps each skinned mesh
+ * bound to the cloned bones, which a plain .clone() doesn't.
+ */
+function poseModel(source: THREE.Object3D) {
+  const model = cloneSkinned(source);
+
+  // Recenter the model — its mesh isn't authored around the local origin —
+  // so it sits in the middle of the circular frame instead of off to one side.
+  const box = new THREE.Box3().setFromObject(model);
+  const center = box.getCenter(new THREE.Vector3());
+  model.position.x -= center.x;
+  model.position.z -= center.z;
+  model.position.y -= box.min.y;
+  model.position.y -= SIT_BODY_DROP;
+
+  model.updateMatrixWorld(true);
+
+  // Fold the rear legs into a sit pose as the resting pose.
+  for (const [name, angle] of [
+    [REAR_LEFT_THIGH, SIT_REAR_THIGH],
+    [REAR_RIGHT_THIGH, SIT_REAR_THIGH],
+    [REAR_LEFT_SHIN, SIT_REAR_SHIN],
+    [REAR_RIGHT_SHIN, SIT_REAR_SHIN],
+  ] as const) {
+    const bone = model.getObjectByName(name);
+    if (!bone) {
+      throw new Error(`FoxScene: bone "${name}" not found in model`);
+    }
+    const offset = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(angle, 0, 0),
+    );
+    bone.quaternion.multiply(offset);
+  }
+
+  const headJoints: HeadJoint[] = HEAD_CHAIN.map((name, i) => {
+    const bone = model.getObjectByName(name);
+    if (!bone || !bone.parent) {
+      throw new Error(`FoxScene: bone "${name}" not found in model`);
+    }
+    return {
+      bone,
+      parent: bone.parent,
+      baseQuat: bone.quaternion.clone(),
+      weight: HEAD_WEIGHTS[i],
+    };
+  });
+
+  // Aim point for the camera: the face, not a guessed fraction of body height,
+  // so it stays centered regardless of the model's proportions.
+  model.updateMatrixWorld(true);
+  const faceTarget = new THREE.Vector3();
+  model.getObjectByName(HEAD_ANCHOR)?.getWorldPosition(faceTarget);
+
+  return { model, headJoints, faceTarget };
+}
+
 function Fox({
   pointer,
 }: {
@@ -123,60 +186,20 @@ function Fox({
 }) {
   const { scene } = useGLTF(MODEL_URL);
   const { camera } = useThree();
-  const headJoints = useRef<HeadJoint[]>([]);
+  const { model, headJoints, faceTarget } = useMemo(
+    () => poseModel(scene),
+    [scene],
+  );
   const gaze = useRef({ yaw: 0, pitch: 0 });
   const idle = useRef({ target: { x: 0, y: 0 }, nextChange: 0 });
 
   useEffect(() => {
-    // Recenter the model — its mesh isn't authored around the local origin —
-    // so it sits in the middle of the circular frame instead of off to one side.
-    const box = new THREE.Box3().setFromObject(scene);
-    const center = box.getCenter(new THREE.Vector3());
-    scene.position.x -= center.x;
-    scene.position.z -= center.z;
-    scene.position.y -= box.min.y;
-    scene.position.y -= SIT_BODY_DROP;
-
-    scene.updateMatrixWorld(true);
-
-    // Fold the rear legs into a sit pose, once, as the resting pose.
-    for (const [name, angle] of [
-      [REAR_LEFT_THIGH, SIT_REAR_THIGH],
-      [REAR_RIGHT_THIGH, SIT_REAR_THIGH],
-      [REAR_LEFT_SHIN, SIT_REAR_SHIN],
-      [REAR_RIGHT_SHIN, SIT_REAR_SHIN],
-    ] as const) {
-      const bone = scene.getObjectByName(name);
-      if (!bone) {
-        throw new Error(`FoxScene: bone "${name}" not found in model`);
-      }
-      const offset = new THREE.Quaternion().setFromEuler(new THREE.Euler(angle, 0, 0));
-      bone.quaternion.multiply(offset);
-    }
-
-    headJoints.current = HEAD_CHAIN.map((name, i) => {
-      const bone = scene.getObjectByName(name);
-      if (!bone || !bone.parent) {
-        throw new Error(`FoxScene: bone "${name}" not found in model`);
-      }
-      return {
-        bone,
-        parent: bone.parent,
-        baseQuat: bone.quaternion.clone(),
-        weight: HEAD_WEIGHTS[i],
-      };
-    });
-
-    // Aim the camera at the face (not a guessed fraction of body height) so
-    // it stays centered regardless of the model's proportions.
-    const anchor = scene.getObjectByName(HEAD_ANCHOR);
-    const target = new THREE.Vector3();
-    anchor?.getWorldPosition(target);
-    camera.lookAt(target);
-  }, [scene, camera]);
+    camera.lookAt(faceTarget);
+  }, [camera, faceTarget]);
 
   useFrame((state) => {
-    const isActive = performance.now() - pointer.current.lastActive < IDLE_TIMEOUT_MS;
+    const isActive =
+      performance.now() - pointer.current.lastActive < IDLE_TIMEOUT_MS;
 
     if (!isActive && state.clock.elapsedTime >= idle.current.nextChange) {
       idle.current.target = pickIdleTarget();
@@ -186,8 +209,16 @@ function Fox({
     const target = isActive ? pointer.current : idle.current.target;
     const smoothing = isActive ? SMOOTHING : IDLE_SMOOTHING;
 
-    gaze.current.yaw = THREE.MathUtils.lerp(gaze.current.yaw, target.x * MAX_YAW, smoothing);
-    gaze.current.pitch = THREE.MathUtils.lerp(gaze.current.pitch, target.y * MAX_PITCH, smoothing);
+    gaze.current.yaw = THREE.MathUtils.lerp(
+      gaze.current.yaw,
+      target.x * MAX_YAW,
+      smoothing,
+    );
+    gaze.current.pitch = THREE.MathUtils.lerp(
+      gaze.current.pitch,
+      target.y * MAX_PITCH,
+      smoothing,
+    );
 
     // Rotate each joint by a fraction of the turn, expressed in true world
     // space (world-vertical for yaw, world-horizontal for pitch) rather than
@@ -197,17 +228,25 @@ function Fox({
     // parent's *current* world orientation, updated base-to-tip) fixes that.
     const parentWorldQuat = new THREE.Quaternion();
     const localOffset = new THREE.Quaternion();
-    for (const { bone, parent, baseQuat, weight } of headJoints.current) {
+    for (const { bone, parent, baseQuat, weight } of headJoints) {
       const worldOffset = new THREE.Quaternion().setFromEuler(
-        new THREE.Euler(gaze.current.pitch * weight, gaze.current.yaw * weight, 0),
+        new THREE.Euler(
+          gaze.current.pitch * weight,
+          gaze.current.yaw * weight,
+          0,
+        ),
       );
       parent.getWorldQuaternion(parentWorldQuat);
-      localOffset.copy(parentWorldQuat).invert().multiply(worldOffset).multiply(parentWorldQuat);
+      localOffset
+        .copy(parentWorldQuat)
+        .invert()
+        .multiply(worldOffset)
+        .multiply(parentWorldQuat);
       bone.quaternion.copy(localOffset).multiply(baseQuat);
     }
   });
 
-  return <primitive object={scene} />;
+  return <primitive object={model} />;
 }
 
 /** Simple three-point studio rig: key, fill, and an amber rim light. */
@@ -216,11 +255,23 @@ function StudioLighting() {
     <>
       <ambientLight intensity={0.25} />
       {/* Key */}
-      <directionalLight position={[2.2, 3.2, 2.6]} intensity={2.4} color="#fff4e6" />
+      <directionalLight
+        position={[2.2, 3.2, 2.6]}
+        intensity={2.4}
+        color="#fff4e6"
+      />
       {/* Fill — soft, opposite the key, no shadow */}
-      <directionalLight position={[-2.6, 1.2, 1.8]} intensity={0.7} color="#cfe0f0" />
+      <directionalLight
+        position={[-2.6, 1.2, 1.8]}
+        intensity={0.7}
+        color="#cfe0f0"
+      />
       {/* Rim — behind/above, picks out the silhouette in the brand amber */}
-      <directionalLight position={[-0.6, 2.2, -2.8]} intensity={1.8} color="#ef6f34" />
+      <directionalLight
+        position={[-0.6, 2.2, -2.8]}
+        intensity={1.8}
+        color="#ef6f34"
+      />
     </>
   );
 }
@@ -240,7 +291,13 @@ export default function FoxScene() {
         <StudioLighting />
         <Suspense fallback={null}>
           <Fox pointer={pointer} />
-          <ContactShadows position={[0, 0, 0]} opacity={0.55} scale={3} blur={2.2} far={1.2} />
+          <ContactShadows
+            position={[0, 0, 0]}
+            opacity={0.55}
+            scale={3}
+            blur={2.2}
+            far={1.2}
+          />
         </Suspense>
       </Canvas>
     </div>

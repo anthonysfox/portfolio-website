@@ -16,7 +16,7 @@ const RESUME_PDF =
 export const metadata: Metadata = {
   title: "Resume — Anthony Fox",
   description:
-    "Resume of Anthony Fox, a full-stack software engineer with 6+ years in TypeScript, React, and Node.js.",
+    "Resume of Anthony Fox, a full-stack software engineer specializing in React and TypeScript, with 6+ years building enterprise web applications.",
 };
 
 export default function ResumePage() {
@@ -46,15 +46,6 @@ export default function ResumePage() {
             </li>
             <li>
               <a
-                href="https://github.com/anthonysfox"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                github.com/anthonysfox
-              </a>
-            </li>
-            <li>
-              <a
                 href="https://www.linkedin.com/in/anthony-fox1"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -65,126 +56,37 @@ export default function ResumePage() {
             <li>
               <a href="https://anthonyfox.dev">anthonyfox.dev</a>
             </li>
+            <li>
+              <a
+                href="https://github.com/anthonysfox"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/anthonysfox
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://playlistfox.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                playlistfox.com
+              </a>
+            </li>
           </ul>
         </header>
 
         <p className={styles.summary}>
-          Six years full-stack in TypeScript, React and Node.js. Led a rewrite
-          that took two applications serving hundreds of clients from 60+ second
-          load times to under 2, and built the dashboard where customers chose
-          which AI-detected events on their job sites would notify them, and
-          when. Built PlaylistFox end to end, including an MCP server that lets
-          an AI agent search, subscribe and trigger syncs against the live app.
+          Full-stack software engineer specializing in React and TypeScript,
+          with 6+ years building enterprise web applications. Led the frontend
+          modernization of two enterprise apps at EarthCam, cutting page load
+          from 60+ seconds to under 2, and built the client-facing dashboards
+          for AI event alerting, access control and partner integrations. Built
+          PlaylistFox, a music web app, end to end in Next.js 15, Node.js and
+          PostgreSQL/pgvector, including an MCP server for AI agent workflows.
+          AWS Certified Solutions Architect &ndash; Associate.
         </p>
-
-        <section aria-labelledby="exp">
-          <h2 id="exp">Experience</h2>
-
-          <div className={styles.entry}>
-            <div className={styles.when}>Jan 2025 &ndash; Jul 2025</div>
-            <div className={styles.entryBody}>
-              <h3>
-                Software Engineer <span className={styles.org}>· EarthCam</span>
-              </h3>
-              <ul className={styles.points}>
-                <li>
-                  Led the modernization of two AngularJS applications serving
-                  hundreds of clients and thousands of connected cameras,
-                  rebuilding them in React and TypeScript and cutting initial
-                  load times from 60+ seconds to under 2.
-                </li>
-                <li>
-                  Engineered the alert configuration dashboard used across
-                  hundreds of construction projects, where customers set which
-                  AI-detected events to track, covering equipment and personnel
-                  movement, plus time windows, notification recipients, and
-                  upgrade paths into required products.
-                </li>
-                <li>
-                  Built the client-facing interface for a partner integration
-                  marketplace, surfacing third-party provider data alongside job
-                  site documentation and project records.
-                </li>
-                <li>
-                  Onboarded engineers onto the team&apos;s Laravel services and
-                  ramped the wider team onto the newly migrated React and
-                  TypeScript codebase.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className={styles.entry}>
-            <div className={styles.when}>Jan 2019 &ndash; Jan 2025</div>
-            <div className={styles.entryBody}>
-              <h3>
-                Associate Software Engineer{" "}
-                <span className={styles.org}>· EarthCam</span>
-              </h3>
-              <ul className={styles.points}>
-                <li>
-                  Delivered the client-facing admin interface for user and
-                  access management, giving customer administrators control over
-                  user provisioning and per-account permissions across their
-                  projects.
-                </li>
-                <li>
-                  Automated routine cross-department workflows with internal
-                  tooling, eliminating an estimated 5 hours of recurring work
-                  per week.
-                </li>
-                <li>
-                  Overhauled the email templating and delivery system, driving a
-                  70% increase in engagement across client communications within
-                  three months.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="proj">
-          <h2 id="proj">Projects</h2>
-
-          <div className={styles.entry}>
-            <div className={styles.when}>2025 &ndash; Present</div>
-            <div className={styles.entryBody}>
-              <h3>
-                PlaylistFox{" "}
-                <span className={styles.org}>
-                  ·{" "}
-                  <a
-                    href="https://playlistfox.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    playlistfox.com
-                  </a>
-                </span>
-              </h3>
-              <ul className={styles.points}>
-                <li>
-                  Built a multi-provider playlist subscription platform (Next.js
-                  15, React 19, TypeScript, Prisma/PostgreSQL, Clerk) that syncs
-                  tracks from subscribed playlists on user-configured schedules,
-                  with an in-app AI assistant on the Vercel AI SDK.
-                </li>
-                <li>
-                  Shipped an MCP (Model Context Protocol) server exposing five
-                  typed tools with Zod-validated schemas and constant-time
-                  bearer authentication, enabling external AI assistants to
-                  search, subscribe, and trigger syncs against the application.
-                </li>
-                <li>
-                  Covered the sync engine with unit tests for scheduling and
-                  dedupe rules plus integration tests against a disposable
-                  PostgreSQL instance verifying constraints and cascading
-                  deletes, both running in CI on every push.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
 
         <section aria-labelledby="skills">
           <h2 id="skills">Technical skills</h2>
@@ -195,6 +97,127 @@ export default function ResumePage() {
                 <div className={styles.skillList}>{list}</div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="exp">
+          <h2 id="exp">Experience</h2>
+
+          <div className={styles.entry}>
+            <div className={styles.when}>Jul 2025 &ndash; Present</div>
+            <div className={styles.entryBody}>
+              <h3>
+                Full-Stack Engineer{" "}
+                <span className={styles.org}>
+                  · Independent Software Development, Emerson, NJ
+                </span>
+              </h3>
+              <ul className={styles.points}>
+                <li>
+                  Built PlaylistFox (
+                  <a
+                    href="https://playlistfox.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    playlistfox.com
+                  </a>
+                  ), a Next.js 15, React 19, TypeScript, and Prisma/PostgreSQL
+                  music web app that syncs new tracks from selected source
+                  playlists into managed Spotify playlists via an hourly GitHub
+                  Actions cron pipeline.
+                </li>
+                <li>
+                  Built a human-in-the-loop AI assistant on the Vercel AI SDK
+                  with streamed responses and Zod-validated tool calls, where
+                  every proposed playlist change waits for the user to approve
+                  an interactive confirmation card.
+                </li>
+                <li>
+                  Shipped a Model Context Protocol (MCP) server exposing six
+                  typed tools behind hashed, expiring, revocable access tokens,
+                  letting external AI assistants search, subscribe, trigger
+                  syncs, and run semantic queries against the live app.
+                </li>
+                <li>
+                  Built semantic track search on pgvector with Gemini
+                  embeddings, traced weak mood results to song titles and noisy
+                  metadata, and redesigned the indexing pipeline to embed
+                  verified, title-free track descriptions.
+                </li>
+                <li>
+                  Wrote resilient Spotify, MusicBrainz, and Last.fm API clients
+                  with shared rate limiting, exponential backoff, and
+                  Retry-After handling, shaping the data model around each
+                  API&apos;s storage and AI-use compliance terms.
+                </li>
+                <li>
+                  Designed a{" "}
+                  <a
+                    href="https://github.com/anthonysfox/jobfox"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    job-market data pipeline
+                  </a>{" "}
+                  (TypeScript, Node.js, PostgreSQL) that ingests and normalizes
+                  postings from multiple sources and scores role alignment
+                  against a structured profile using LLM evaluation.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className={styles.entry}>
+            <div className={styles.when}>Jan 2019 &ndash; Jul 2025</div>
+            <div className={styles.entryBody}>
+              <h3>
+                Software Engineer{" "}
+                <span className={styles.org}>
+                  · EarthCam, Upper Saddle River, NJ
+                </span>
+              </h3>
+              <p className={styles.note}>
+                Promoted from Associate Software Engineer, 2025
+              </p>
+              <ul className={styles.points}>
+                <li>
+                  Led the frontend modernization of two legacy AngularJS web
+                  applications used by hundreds of enterprise clients to manage
+                  thousands of site cameras, rebuilding them in React and
+                  TypeScript and cutting initial page load times from 60+
+                  seconds to under 2 seconds.
+                </li>
+                <li>
+                  Engineered the client-facing alert configuration dashboard
+                  used across hundreds of construction projects, where customers
+                  configured notifications for AI-detected job site events
+                  (equipment and personnel movement), time windows, recipient
+                  routing, and product upgrade paths.
+                </li>
+                <li>
+                  Built the client-facing web interface for a partner
+                  integration marketplace, surfacing third-party provider data
+                  alongside job site documentation and project records.
+                </li>
+                <li>
+                  Delivered the customer admin portal for user and access
+                  management, giving enterprise administrators granular control
+                  over multi-user provisioning and per-account permissions
+                  across their projects.
+                </li>
+                <li>
+                  Ramped the wider engineering team onto the newly migrated
+                  React and TypeScript web codebase and onboarded incoming
+                  developers onto the team&apos;s Laravel services.
+                </li>
+                <li>
+                  Automated routine cross-department workflows by building
+                  internal web tooling, eliminating an estimated 5 hours of
+                  manual recurring work per week.
+                </li>
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -212,7 +235,7 @@ export default function ResumePage() {
           </div>
         </section>
 
-        <p className={styles.updated}>Updated October 2026</p>
+        <p className={styles.updated}>Updated November 2026</p>
       </article>
 
       <div className={styles.noPrint}>
@@ -223,22 +246,22 @@ export default function ResumePage() {
 }
 
 const SKILLS = [
-  ["Languages", "TypeScript, JavaScript (ES6+), PHP, Python, SQL, HTML5, CSS3"],
+  ["Languages", "TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3, PHP, Python"],
   [
     "Frontend",
-    "React, Next.js, Redux, React Hooks, Tailwind CSS, Three.js, responsive design, performance optimization",
+    "React, Next.js, Redux, Zustand, React Hooks, Tailwind CSS, Responsive Design, Performance Optimization",
   ],
   [
-    "Backend",
-    "Node.js, Express, NestJS, Laravel, MVC, RESTful API design, authentication, scheduled background jobs",
+    "Backend & APIs",
+    "Node.js, Express, RESTful API Design, Authentication & RBAC, OAuth, Rate Limiting & Retry Handling, Scheduled Background Jobs, Laravel (MVC)",
   ],
   [
     "Data & cloud",
-    "PostgreSQL, MySQL, MongoDB, Prisma, schema design, complex SQL, AWS, Docker, Linux",
+    "PostgreSQL, pgvector, Prisma, Schema Design, MySQL, MongoDB, AWS (Certified Solutions Architect), Docker, Linux",
   ],
   [
     "AI & practices",
-    "Model Context Protocol (MCP), LLM tool calling, Vercel AI SDK, Claude Code, Git, Agile/Scrum, CI/CD, unit and integration testing",
+    "Model Context Protocol (MCP), LLM Tool Calling, Vercel AI SDK, Gemini API, Vector Search & Embeddings, Claude Code, Git, GitHub Actions (CI/CD), Agile/Scrum, Unit & Integration Testing (Vitest)",
   ],
 ] as const;
 
@@ -246,13 +269,13 @@ const CREDENTIALS = [
   ["2026", "AWS Certified Solutions Architect – Associate", "(SAA-C03)"],
   ["2026", "AWS Certified Cloud Practitioner", "(CLF-C02)"],
   [
-    "2026",
-    "Certified AWS Cloud Practitioner Solutions Architect",
-    "· William Paterson University, NJ",
-  ],
-  [
     "Dec 2018",
     "BA, Computing and Informatics",
     "· Rowan University, Glassboro, NJ",
+  ],
+  [
+    "2026",
+    "AWS Cloud Practitioner & Solutions Architect Training Program",
+    "· William Paterson University, NJ",
   ],
 ] as const;

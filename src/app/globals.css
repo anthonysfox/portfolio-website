@@ -397,7 +397,7 @@ video {
 /* ---- Print: drop site chrome so pages (e.g. /resume) print clean on white ---- */
 @media print {
   @page {
-    margin: 0.6in;
+    margin: 0.5in;
   }
   body {
     background: #fff;

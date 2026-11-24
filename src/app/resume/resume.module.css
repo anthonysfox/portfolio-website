@@ -151,9 +151,15 @@
   font-weight: 400;
 }
 
+.note {
+  margin: 0;
+  color: var(--muted);
+}
+
 .points {
   margin: 0;
   padding-left: 1.05rem;
+  list-style: disc;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -236,26 +242,72 @@
     --rule: #ddd;
     max-width: none;
     padding: 0;
-    gap: 1.5rem;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    gap: 0.55rem;
+    font-size: 9pt;
+    line-height: 1.25;
     color: var(--cream);
   }
+  .masthead {
+    gap: 0.3rem;
+  }
   .sheet h1 {
-    font-size: 30pt;
+    font-size: 22pt;
+  }
+  .role,
+  .contact {
+    font-size: 7.5pt;
   }
   .summary {
-    font-size: 10.5pt;
+    font-size: 9pt;
+    line-height: 1.25;
     max-inline-size: none;
   }
   .sheet section {
-    gap: 0.9rem;
-    break-inside: avoid;
+    gap: 0.4rem;
   }
-  .entry,
+  .sheet h2 {
+    font-size: 8pt;
+    padding-bottom: 0.2rem;
+    break-after: avoid;
+  }
+  .sheet h3 {
+    font-size: 10.5pt;
+  }
+  /* A printed page is narrower than the 820px breakpoint, so restore the label rail here. */
   .cred,
   .skillRow {
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.1rem 0.75rem;
+  }
+  /* Jobs drop the rail and put dates on the title line, giving bullets the full width. */
+  .entry {
+    display: block;
+    position: relative;
+  }
+  .entry > .when {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .cred,
+  .skillRow,
+  .points li {
     break-inside: avoid;
+  }
+  .skills,
+  .creds,
+  .entryBody,
+  .points {
+    gap: 0.15rem;
+  }
+  .sheet section:has(.entry) {
+    gap: 0.5rem;
+  }
+  .when,
+  .skillLabel {
+    font-size: 7pt;
+    white-space: nowrap;
+    padding-top: 0.1rem;
   }
   .updated,
   .noPrint {
