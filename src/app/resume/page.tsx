@@ -178,7 +178,7 @@ export default function ResumePage() {
                 </span>
               </h3>
               <p className={styles.note}>
-                Promoted from Associate Software Engineer, 2025
+                Promoted from Associate Software Engineer
               </p>
               <ul className={styles.points}>
                 <li>
@@ -189,11 +189,22 @@ export default function ResumePage() {
                   seconds to under 2 seconds.
                 </li>
                 <li>
-                  Engineered the client-facing alert configuration dashboard
-                  used across hundreds of construction projects, where customers
-                  configured notifications for AI-detected job site events
-                  (equipment and personnel movement), time windows, recipient
-                  routing, and product upgrade paths.
+                  Built the feature flag that moved clients onto the rebuilt
+                  applications by organization and permissions, with the legacy
+                  and new versions running in tandem throughout the migration.
+                </li>
+                <li>
+                  Engineered the client-facing alert configuration dashboard in
+                  Laravel and JavaScript, used across hundreds of construction
+                  projects, where customers configured notifications for
+                  AI-detected job site events, time windows, recipient routing,
+                  and product upgrade paths.
+                </li>
+                <li>
+                  Delivered the customer admin portal for user and access
+                  management, modeling per-account RBAC permissions across
+                  projects so enterprise administrators could provision and
+                  manage their own users.
                 </li>
                 <li>
                   Built the client-facing web interface for a partner
@@ -201,20 +212,10 @@ export default function ResumePage() {
                   alongside job site documentation and project records.
                 </li>
                 <li>
-                  Delivered the customer admin portal for user and access
-                  management, giving enterprise administrators granular control
-                  over multi-user provisioning and per-account permissions
-                  across their projects.
-                </li>
-                <li>
-                  Ramped the wider engineering team onto the newly migrated
-                  React and TypeScript web codebase and onboarded incoming
-                  developers onto the team&apos;s Laravel services.
-                </li>
-                <li>
-                  Automated routine cross-department workflows by building
-                  internal web tooling, eliminating an estimated 5 hours of
-                  manual recurring work per week.
+                  Ramped the wider engineering team onto the migrated React and
+                  TypeScript codebase, onboarded incoming developers onto the
+                  team&apos;s Laravel services, and demoed shipped features to
+                  clients and other departments.
                 </li>
               </ul>
             </div>
@@ -235,7 +236,7 @@ export default function ResumePage() {
           </div>
         </section>
 
-        <p className={styles.updated}>Updated November 2026</p>
+        <p className={styles.updated}>Updated December 2026</p>
       </article>
 
       <div className={styles.noPrint}>
@@ -246,7 +247,7 @@ export default function ResumePage() {
 }
 
 const SKILLS = [
-  ["Languages", "TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3, PHP, Python"],
+  ["Languages", "TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3, PHP"],
   [
     "Frontend",
     "React, Next.js, Redux, Zustand, React Hooks, Tailwind CSS, Responsive Design, Performance Optimization",
@@ -257,7 +258,7 @@ const SKILLS = [
   ],
   [
     "Data & cloud",
-    "PostgreSQL, pgvector, Prisma, Schema Design, MySQL, MongoDB, AWS (Certified Solutions Architect), Docker, Linux",
+    "PostgreSQL, pgvector, Prisma, Schema Design, MySQL, MongoDB, AWS (Certified Solutions Architect, Lambda, S3, Amplify, CloudFront), Terraform, Docker, Linux",
   ],
   [
     "AI & practices",
@@ -272,10 +273,5 @@ const CREDENTIALS = [
     "Dec 2018",
     "BA, Computing and Informatics",
     "· Rowan University, Glassboro, NJ",
-  ],
-  [
-    "2026",
-    "AWS Cloud Practitioner & Solutions Architect Training Program",
-    "· William Paterson University, NJ",
   ],
 ] as const;

@@ -1,4 +1,4 @@
-// anthonyfox.dev/r/<clickId>  ->  logs the click to your Outreach Sheet, then sends them to your resume.
+// anthonyfox.dev/resume/<clickId>  ->  logs the click to your Outreach Sheet, then sends them to your resume.
 // Env vars on Vercel: RESUME_URL, SHEET_HOOK_URL, CLICK_SECRET
 import { NextRequest, NextResponse } from "next/server";
 
