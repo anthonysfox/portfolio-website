@@ -29,7 +29,8 @@ export default function CodeSection({ repos }: CodeSectionProps) {
             const live = byName.get(f.repo);
             const repoUrl =
               live?.html_url ?? `https://github.com/anthonysfox/${f.repo}`;
-            const demoUrl = f.demo ?? live?.homepage;
+            const demoUrl =
+              f.demo === null ? undefined : (f.demo ?? live?.homepage);
 
             return (
               <Reveal
