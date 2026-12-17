@@ -276,7 +276,7 @@
   /* A printed page is narrower than the 820px breakpoint, so restore the label rail here. */
   .cred,
   .skillRow {
-    grid-template-columns: 7.5rem 1fr;
+    grid-template-columns: 9rem 1fr;
     gap: 0.1rem 0.75rem;
   }
   /* Jobs drop the rail and put dates on the title line, giving bullets the full width. */
